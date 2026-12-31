@@ -1,0 +1,83 @@
+/** Photos et vidéos recadrées ou compressées. Nom, auteur, licence, source. */
+export const CREDITS: [string, string, string, string][] = [
+  [
+    'Plateau d’œufs',
+    'Peachyeung316',
+    'CC BY-SA 4.0',
+    'https://commons.wikimedia.org/wiki/File:A_box_of_Wubei_Chicken_Eggs_from_Evergreen.jpg',
+  ],
+  ['Étal d’œufs', 'Dinkum', 'CC0', 'https://commons.wikimedia.org/wiki/File:Au_march%C3%A9_-_oeufs.JPG'],
+  [
+    'Coq',
+    'F. Kunz, Greifenstein',
+    'CC BY-SA 3.0',
+    'https://commons.wikimedia.org/wiki/File:1,0_Deutsches_Langschan,_braunbr%C3%BCstig.JPG',
+  ],
+  ['Mouton', 'Ibrahim Achiri', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:A_white_lamb_lying.jpg'],
+  [
+    'Mil',
+    'Shanmugamp7',
+    'CC BY-SA 3.0',
+    'https://commons.wikimedia.org/wiki/File:Pearl_millet_-_Pennisetum_glaucum.jpg',
+  ],
+  ['Maïs', 'Ubkoumbogny', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Champ%CC%99-Ma%C3%AFs_01.jpg'],
+  [
+    'Vue aérienne (vidéo de démo du drone, animée)',
+    'Markus Zeh, GBL, Bern, Schweiz/Switzerland',
+    'CC BY-SA 3.0',
+    'https://commons.wikimedia.org/wiki/File:Lobsigensee_Originalfoto.jpg',
+  ],
+  ['Poule', 'rawpixel', 'CC0 1.0', 'https://www.rawpixel.com/image/6026611/photo-image-public-domain-summer-water'],
+  [
+    'Élevage',
+    'Carol M Highsmith',
+    'CC0 1.0',
+    'https://www.rawpixel.com/image/421772/free-photo-image-chicken-poultry-farm',
+  ],
+  ['Bâtiment', 'Catherine Sarrosa', 'CC0 1.0', 'https://commons.wikimedia.org/w/index.php?curid=145103866'],
+  [
+    'Champ',
+    'U.S. Agency for International Development',
+    'CC0 1.0',
+    'https://www.rawpixel.com/image/4050918/image-public-domain-plant-nature',
+  ],
+  [
+    'Œufs de caille',
+    'rawpixel',
+    'CC0 1.0',
+    'https://www.rawpixel.com/image/5902025/photo-image-background-public-domain-food',
+  ],
+  ['Caille', 'John Barkla', 'CC BY 4.0', 'https://www.inaturalist.org/photos/298357456'],
+  [
+    'Lapin',
+    'U.S. Department of Agriculture',
+    'CC0 1.0',
+    'https://www.rawpixel.com/image/3262200/free-photo-image-chicken-animal-beef',
+  ],
+  [
+    'Porc',
+    'U.S. Department of Agriculture',
+    'CC0 1.0',
+    'https://www.rawpixel.com/image/8733828/photo-image-face-public-domain-cute',
+  ],
+  ['Soja', 'rawpixel', 'CC0 1.0', 'https://www.rawpixel.com/image/6073336/soybean-field-sunset'],
+  [
+    'Vidéo : A Hen and rooster.ogv',
+    'Thamizhpparithi Maari',
+    'CC BY-SA 3.0',
+    'https://commons.wikimedia.org/wiki/File:A_Hen_and_rooster.ogv',
+  ],
+  [
+    'Vidéo : Baby Chicks Get Treats.webm',
+    'The Nature Box',
+    'CC BY 2.0',
+    'https://commons.wikimedia.org/wiki/File:Baby_Chicks_Get_Treats.webm',
+  ],
+  [
+    'Vidéo : River Coln sheep meadow Yanworth Chedworth Gloucestershire no sound.webm',
+    'Acabashi',
+    'CC BY-SA 4.0',
+    'https://commons.wikimedia.org/wiki/File:River_Coln_sheep_meadow_Yanworth_Chedworth_Gloucestershire_no_sound.webm',
+  ],
+  ['Contour du Togo', 'Natural Earth', 'Domaine public', 'https://www.naturalearthdata.com/'],
+]

@@ -1,0 +1,73 @@
+<!doctype html>
+<!-- Page affichée sans réseau. Elle ne dépend d'aucun autre fichier que le logo, gardé par sw.js. -->
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AVICOTOGO</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 14px;
+        padding: 24px;
+        box-sizing: border-box;
+        text-align: center;
+        font:
+          17px/1.5 system-ui,
+          sans-serif;
+        color: #1d2716;
+        background: linear-gradient(#dfe9cc, #eef2e5);
+      }
+      h1 {
+        margin: 0;
+        font-size: 28px;
+      }
+      p {
+        margin: 0;
+        max-width: 34ch;
+      }
+      button {
+        font: inherit;
+        font-weight: 600;
+        border: 0;
+        border-radius: 99px;
+        padding: 13px 26px;
+        background: #d2ec5a;
+        color: #1d2716;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <img src="/logo.svg" alt="" width="110" />
+    <h1 id="h">Pas de réseau</h1>
+    <p id="p">Votre panier est gardé. La page revient dès que la connexion est là.</p>
+    <button id="b" onclick="location.reload()">Réessayer</button>
+    <script>
+      const T = {
+        en: ['No network', 'Your basket is saved. The page comes back as soon as you are connected.', 'Try again'],
+        es: ['Sin red', 'Tu cesta se conserva. La página vuelve en cuanto haya conexión.', 'Reintentar'],
+        pt: ['Sem rede', 'O seu cesto fica guardado. A página volta assim que houver ligação.', 'Tentar de novo'],
+        de: [
+          'Kein Netz',
+          'Ihr Warenkorb bleibt gespeichert. Die Seite kommt zurück, sobald Sie verbunden sind.',
+          'Erneut versuchen',
+        ],
+        ar: ['لا توجد شبكة', 'سلتك محفوظة. تعود الصفحة فور عودة الاتصال.', 'إعادة المحاولة'],
+        zh: ['无网络', '购物篮已保留，恢复连接后页面会自动返回。', '重试'],
+      }
+      const lang = localStorage.getItem('lang'),
+        texts = T[lang]
+      if (texts) {
+        document.documentElement.lang = lang
+        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr'
+        ;['h', 'p', 'b'].forEach((id, i) => (document.getElementById(id).textContent = texts[i]))
+      }
+      addEventListener('online', () => location.reload())
+    </script>
+  </body>
+</html>
