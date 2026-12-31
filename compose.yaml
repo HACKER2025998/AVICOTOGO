@@ -1,0 +1,86 @@
+# Les quatre services d'AVICOTOGO. Seuls le site (3000) et l'envoi vidéo (1935) sont ouverts à l'extérieur.
+name: avicotogo
+
+services:
+  # Base de données. Aucun port ouvert : seule l'API peut lui parler.
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: avicotogo
+      POSTGRES_USER: avicotogo
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?lancez ./start.sh}
+      TZ: Africa/Lome
+    volumes: [db:/var/lib/postgresql/data]
+    networks: [private]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U avicotogo -d avicotogo -h 127.0.0.1"]
+      interval: 3s
+      retries: 30
+
+  # API Spring Boot : toutes les règles métier et tous les droits. Le conteneur ne peut rien écrire sur son disque.
+  api:
+    build: ./backend
+    restart: unless-stopped
+    depends_on: { db: { condition: service_healthy } }
+    environment:
+      DB_PASSWORD: ${DB_PASSWORD}
+      APP_SECRET: ${APP_SECRET:?lancez ./start.sh}
+      MEDIA_KEY: ${MEDIA_KEY:?lancez ./start.sh}
+      DEMO: ${DEMO:-false}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      TZ: Africa/Lome
+    networks: [private, public]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  # Serveur vidéo : reçoit les caméras et le drone, et ne parle qu'à l'API.
+  media:
+    image: bluenviron/mediamtx:1.23.0-ffmpeg
+    restart: unless-stopped
+    environment:
+      MTX_AUTHINTERNALUSERS_0_PASS: ${MEDIA_KEY}
+      MEDIA_KEY: ${MEDIA_KEY}
+    volumes:
+      - ./media/mediamtx.yml:/mediamtx.yml:ro
+      - ./media/demo:/demo:ro
+    ports: ["${RTMP_PORT:-1935}:1935"]
+    networks: [private, public]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  # Site Next.js : la seule porte d'entrée. Il transmet /api au service api.
+  web:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on: { api: { condition: service_healthy } }
+    ports: ["${WEB_PORT:-3000}:3000"]
+    networks: [public]
+    read_only: true
+    tmpfs: [/tmp, /app/.next/cache]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/icon.svg"]
+      interval: 5s
+      retries: 20
+
+# « private » n'a pas accès à Internet.
+networks:
+  private: { internal: true }
+  public:
+
+# Les données restent dans ce volume, même après ./start.sh stop.
+volumes:
+  db:

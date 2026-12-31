@@ -1,0 +1,29 @@
+# Serveur vidéo interne. Rien n'est public : le site lit les flux par l'API, avec la session de l'utilisateur.
+# Seul le port RTMP (1935) est ouvert, pour que le drone et les caméras envoient leur image avec la clé MEDIA_KEY.
+logLevel: warn
+api: true
+rtsp: true
+rtspTransports: [tcp]
+rtmp: true
+webrtc: false
+srt: false
+moq: false
+hls: true
+hlsVariant: mpegts
+hlsSegmentCount: 5
+hlsSegmentDuration: 2s
+authMethod: internal
+authInternalUsers:
+  - user: avicotogo
+    pass: remplacee-par-MEDIA_KEY
+    permissions:
+      - action: publish
+      - action: read
+      - action: api
+paths:
+  # Vidéos de démonstration, lues seulement quand quelqu'un regarde.
+  "~^demo-(poussins|poules|moutons|drone)$":
+    runOnDemand: ffmpeg -loglevel error -re -stream_loop -1 -i /demo/$G1.mp4 -c copy -f rtsp -rtsp_transport tcp rtsp://avicotogo:${MEDIA_KEY}@127.0.0.1:8554/$MTX_PATH
+    runOnDemandRestart: true
+    runOnDemandCloseAfter: 20s
+  all_others:

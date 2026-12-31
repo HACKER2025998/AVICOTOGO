@@ -1,0 +1,19 @@
+# Mise en ligne avec un vrai nom de domaine : HTTPS automatique.
+# DOMAIN=ferme.example.tg dans .env, puis : ./start.sh https
+services:
+  web:
+    ports: !reset []
+    environment: { TRUST_PROXY: "true" }
+  api:
+    environment: { COOKIE_SECURE: "true" }
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    command: caddy reverse-proxy --from ${DOMAIN:?ajoutez DOMAIN dans .env} --to web:3000
+    ports: ["80:80", "443:443"]
+    volumes: [caddy:/data]
+    networks: [public]
+    depends_on: { web: { condition: service_healthy } }
+
+volumes:
+  caddy:
